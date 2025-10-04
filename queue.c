@@ -47,7 +47,7 @@ int enqueuePriority(Queue* q, int value){
 		int idxPrev;
 		for (int i = 0; i < q->count - 1; i++)
 		{
-			idxPrev = prev(idx);
+			idxPrev = prev(q,idx);
 			if (q->elements[idx] < q->elements[idxPrev])
 			{
 				swap(&q->elements[idxPrev], &q->elements[idx]);
@@ -57,12 +57,12 @@ int enqueuePriority(Queue* q, int value){
 				return idx;
 		}
 	}
-	return 0;
+	return q->head;
 }
-int prev(int idx)
+int prev(Queue* q, int idx)
 {
 	if (idx-1 < 0)
-		return 0;
+		return q->size - 1;
 	idx--;
 	return idx; 
 }

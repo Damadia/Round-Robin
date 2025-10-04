@@ -20,7 +20,7 @@ bool isFull(Queue* q);
 
 bool enqueue(Queue* q, int value);
 int enqueuePriority(Queue* q, int value);
-int prev(int idx);
+int prev(Queue* q,int idx);
 void swap(int* a, int* b);
 int dequeue(Queue* q);
 int peek(Queue* q);
